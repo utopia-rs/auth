@@ -11,9 +11,9 @@
 
 [package]
 edition = "2024"
-rust-version = "1.97"
+rust-version = "1.100"
 name = "utopia-auth"
-version = "0.1.0"
+version = "0.1.1"
 build = false
 publish = true
 autolib = false
@@ -30,9 +30,27 @@ repository = "https://github.com/appwrite/appwrite"
 category = "security"
 php-sync = "57748900ad9d8217892a42d315ad025b2ecaf5dc"
 
+[features]
+service = [
+    "dep:rand",
+    "dep:hex",
+    "dep:hmac",
+    "dep:indexmap",
+    "dep:num-bigint",
+    "dep:num-integer",
+    "dep:openssl",
+    "dep:p256",
+    "dep:serde_json",
+    "dep:thiserror",
+]
+
 [lib]
 name = "utopia_auth"
 path = "src/lib.rs"
+
+[[test]]
+name = "passkeys"
+path = "tests/passkeys.rs"
 
 [dependencies.aes]
 version = "0.8"
@@ -40,15 +58,72 @@ version = "0.8"
 [dependencies.getrandom]
 version = "0.3"
 
+[dependencies.hex]
+version = "0.4"
+optional = true
+
+[dependencies.hmac]
+version = "0.12"
+optional = true
+
+[dependencies.indexmap]
+version = "2"
+optional = true
+
 [dependencies.md-5]
 version = "0.10"
+
+[dependencies.num-bigint]
+version = "0.4"
+features = ["std"]
+optional = true
+default-features = false
+
+[dependencies.num-integer]
+version = "0.1"
+features = ["std"]
+optional = true
+default-features = false
+
+[dependencies.openssl]
+version = "0.10"
+optional = true
+
+[dependencies.p256]
+version = "0.14"
+features = [
+    "ecdsa",
+    "pkcs8",
+    "std",
+]
+optional = true
+default-features = false
 
 [dependencies.php-std]
 version = "0.1.0"
 package = "utopia-php-std"
 
+[dependencies.rand]
+version = "0.10"
+features = ["thread_rng"]
+optional = true
+default-features = false
+
+[dependencies.serde_json]
+version = "1"
+features = [
+    "raw_value",
+    "preserve_order",
+    "float_roundtrip",
+]
+optional = true
+
 [dependencies.sha2]
 version = "0.10"
+
+[dependencies.thiserror]
+version = "2"
+optional = true
 
 [dependencies.zeroize]
 version = "1"
