@@ -13,7 +13,7 @@
 edition = "2024"
 rust-version = "1.100"
 name = "utopia-auth"
-version = "0.1.1"
+version = "0.2.0"
 build = false
 publish = true
 autolib = false
@@ -21,9 +21,9 @@ autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
-description = "The password hash algorithms of utopia-php/auth: PECL scrypt, Firebase's modified scrypt and phpass."
+description = "Password hash algorithms (scrypt, Firebase's modified scrypt, phpass) and, behind features, JWTs, proofs, session stores, OAuth2 values and passkeys."
 readme = "README.md"
-license = "BSD-3-Clause"
+license = "MIT"
 repository = "https://github.com/appwrite/appwrite"
 
 [package.metadata.utopia]
@@ -31,17 +31,22 @@ category = "security"
 php-sync = "57748900ad9d8217892a42d315ad025b2ecaf5dc"
 
 [features]
+jwt = [
+    "dep:hmac",
+    "dep:serde",
+    "dep:serde_json",
+    "dep:thiserror",
+]
 service = [
+    "jwt",
+    "dep:aws-lc-rs",
     "dep:rand",
     "dep:hex",
-    "dep:hmac",
     "dep:indexmap",
     "dep:num-bigint",
     "dep:num-integer",
-    "dep:openssl",
     "dep:p256",
-    "dep:serde_json",
-    "dep:thiserror",
+    "dep:rsa",
 ]
 
 [lib]
@@ -54,6 +59,10 @@ path = "tests/passkeys.rs"
 
 [dependencies.aes]
 version = "0.8"
+
+[dependencies.aws-lc-rs]
+version = "1"
+optional = true
 
 [dependencies.getrandom]
 version = "0.3"
@@ -85,10 +94,6 @@ features = ["std"]
 optional = true
 default-features = false
 
-[dependencies.openssl]
-version = "0.10"
-optional = true
-
 [dependencies.p256]
 version = "0.14"
 features = [
@@ -100,7 +105,12 @@ optional = true
 default-features = false
 
 [dependencies.php-std]
-version = "0.1.0"
+version = "0.1.2"
+features = [
+    "filter",
+    "hash",
+]
+default-features = false
 package = "utopia-php-std"
 
 [dependencies.rand]
@@ -109,12 +119,29 @@ features = ["thread_rng"]
 optional = true
 default-features = false
 
-[dependencies.serde_json]
+[dependencies.rsa]
+version = "0.10"
+features = [
+    "std",
+    "encoding",
+    "getrandom",
+    "pkcs1v15",
+]
+optional = true
+default-features = false
+
+[dependencies.serde]
 version = "1"
+features = ["derive"]
+optional = true
+
+[dependencies.serde_json]
+version = "1.0.157"
 features = [
     "raw_value",
     "preserve_order",
     "float_roundtrip",
+    "unbounded_depth",
 ]
 optional = true
 
@@ -127,3 +154,43 @@ optional = true
 
 [dependencies.zeroize]
 version = "1"
+
+[lints.clippy]
+as_ptr_cast_mut = "warn"
+await_holding_refcell_ref = "warn"
+cloned_instead_of_copied = "warn"
+dbg_macro = "warn"
+debug_assert_with_mut_call = "warn"
+empty_drop = "warn"
+empty_structs_with_brackets = "warn"
+filter_map_next = "warn"
+flat_map_option = "warn"
+inconsistent_struct_constructor = "warn"
+inefficient_to_string = "warn"
+macro_use_imports = "warn"
+missing_safety_doc = "warn"
+path_buf_push_overwrite = "warn"
+ptr_cast_constness = "warn"
+rc_mutex = "warn"
+redundant_else = "warn"
+ref_option_ref = "warn"
+rest_pat_in_fully_bound_structs = "warn"
+suspicious_xor_used_as_pow = "warn"
+todo = "warn"
+trait_duplication_in_bounds = "warn"
+try_err = "warn"
+type_repetition_in_bounds = "warn"
+undocumented_unsafe_blocks = "deny"
+unnecessary_safety_doc = "warn"
+verbose_bit_mask = "warn"
+verbose_file_reads = "warn"
+
+[lints.rust]
+meta_variable_misuse = "warn"
+missing_unsafe_on_extern = "warn"
+non_ascii_idents = "warn"
+redundant_lifetimes = "warn"
+unit_bindings = "warn"
+unsafe_op_in_unsafe_fn = "warn"
+unused_import_braces = "warn"
+unused_lifetimes = "warn"
